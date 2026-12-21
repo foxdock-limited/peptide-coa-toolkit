@@ -1,0 +1,19 @@
+{
+  "_comment": "EXAMPLE DATA - illustrative values for demonstrating the checker only; not a real batch COA.",
+  "product_name": "Tripeptide-1",
+  "cas_number": "49557-75-7",
+  "lot_number": "EXAMPLE-LOT-0001",
+  "label_lot_number": "EXAMPLE-LOT-0001",
+  "ms_identity": "Consistent with theoretical mass; observed 341.2 Da [M+H]+",
+  "hplc_purity": "98.6%",
+  "hplc_method_or_wavelength": "RP-HPLC, 220 nm",
+  "net_peptide_content": "85.2%",
+  "water_content": "4.1%",
+  "counterion": "Acetate",
+  "appearance": "White lyophilized powder",
+  "test_date": "2026-11-02",
+  "retest_or_expiry_date": "2028-11-01",
+  "storage": "Store at -20 deg C, protected from moisture",
+  "issuing_lab": "EXAMPLE QC Laboratory",
+  "signature": "EXAMPLE QC reviewer"
+}

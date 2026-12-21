@@ -1,0 +1,4 @@
+include LICENSE
+recursive-include peptide_coa_toolkit/data *.json *.csv
+recursive-include examples *.json
+recursive-include tests *.py

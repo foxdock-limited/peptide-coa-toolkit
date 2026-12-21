@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "peptide-coa-toolkit"
+version = "1.0.0"
+description = "Reference lookup, net peptide content / molarity calculators and B2B COA incoming-lot checks for peptide and NAD+ raw materials (standard library only)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "FoxDock Limited" }]
+keywords = ["peptide", "COA", "net peptide content", "cosmetic raw material", "NAD+", "quality control"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Manufacturing",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Scientific/Engineering :: Chemistry",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://zhongtide.com/tools/"
+"Reference tools" = "https://zhongtide.com/tools/"
+
+[project.scripts]
+peptide-coa = "peptide_coa_toolkit.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["peptide_coa_toolkit*"]
+
+[tool.setuptools.package-data]
+"peptide_coa_toolkit.data" = ["*.json", "*.csv"]

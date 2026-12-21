@@ -1,0 +1,10 @@
+{
+  "_comment": "EXAMPLE DATA - illustrative record with missing and inconsistent fields; not a real batch COA.",
+  "product_name": "Tripeptide-1",
+  "cas_number": "49557-75-8",
+  "lot_number": "EXAMPLE-LOT-0002",
+  "label_lot_number": "EXAMPLE-LOT-0020",
+  "hplc_purity": "97.9%",
+  "appearance": "White powder",
+  "storage": "Store at -20 deg C"
+}
