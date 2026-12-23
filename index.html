@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>peptide-coa-toolkit — Open-Source Peptide COA, HPLC &amp; Net Peptide Content Verification</title>
+  <meta name="description" content="Open-source Python CLI and library for B2B peptide raw-material PubChem reference lookup, net peptide content (NPC) mass-balance calculation, and incoming COA verification." />
+  <style>
+    :root { --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #475569; --accent: #0369a1; --border: #e2e8f0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; margin: 0; padding: 0; }
+    header { background: #0f172a; color: #f8fafc; padding: 2.5rem 1.5rem; }
+    header .wrap, main { max-width: 880px; margin: 0 auto; }
+    header h1 { margin: 0 0 0.5rem; font-size: 1.9rem; }
+    header p { margin: 0; color: #cbd5e1; max-width: 680px; }
+    main { padding: 2rem 1.5rem 3.5rem; }
+    section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    h2 { margin-top: 0; font-size: 1.3rem; color: #0f172a; border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; font-size: 0.9rem; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; font-size: 0.95rem; }
+    th, td { border: 1px solid var(--border); padding: 0.6rem 0.75rem; text-align: left; }
+    th { background: #f1f5f9; }
+    footer { text-align: center; color: var(--muted); font-size: 0.88rem; padding: 1.5rem; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>peptide-coa-toolkit</h1>
+      <p>Open-source Python CLI and library for B2B peptide raw-material PubChem reference lookup, net peptide content (NPC) mass-balance checks, and incoming Certificate of Analysis (COA) verification.</p>
+    </div>
+  </header>
+  <main>
+    <section>
+      <h2>Overview &amp; Scope</h2>
+      <p><code>peptide-coa-toolkit</code> is maintained under the MIT License by <strong>FoxDock Limited</strong> (Hong Kong, authorized global sales agent for a mainland China peptide raw-materials manufacturer). It helps QA/QC analysts, analytical chemists, and B2B procurement teams cross-check incoming cosmetic-grade and research-grade lyophilized peptide raw-material COAs against public chemical identifiers and mass-balance constraints.</p>
+      <ul>
+        <li><strong>Source Repository:</strong> <a href="https://github.com/foxdock-limited/peptide-coa-toolkit">github.com/foxdock-limited/peptide-coa-toolkit</a></li>
+        <li><strong>PyPI Package:</strong> <a href="https://pypi.org/project/peptide-coa-toolkit/">pypi.org/project/peptide-coa-toolkit</a></li>
+        <li><strong>Browser-Based Interactive Calculators:</strong> <a href="https://zhongtide.com/tools/">zhongtide.com/tools/</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Installation &amp; Quick Start</h2>
+      <pre><code>pip install peptide-coa-toolkit
+
+# Verify an incoming peptide COA JSON file
+peptide-coa check examples/sample_coa.json
+
+# Query PubChem reference identifiers (CAS, molecular formula, exact/average MW)
+peptide-coa pubchem "GHK-Cu"
+
+# Calculate mass-balance ceiling for Net Peptide Content (NPC)
+peptide-coa npc --water 4.2 --counterion 8.5 --hplc-purity 99.1</code></pre>
+    </section>
+    <section>
+      <h2>Analytical Verification Reference</h2>
+      <p>When reviewing an incoming lyophilized peptide raw-material COA, HPLC area-percent purity alone does not establish total active mass or chemical identity. Use the toolkit alongside standard analytical review practices:</p>
+      <table>
+        <thead>
+          <tr><th>COA Parameter</th><th>Verification Check</th><th>Technical Reference</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HPLC Chromatogram &amp; Purity</td><td>Confirm column, mobile phase gradient, UV wavelength (214/220 nm), injection blank, and main peak integration vs. impurity peaks.</td><td><a href="https://hplcpep.com/blog/how-to-read-an-hplc-chromatogram/">How to Read an HPLC Chromatogram on a Peptide COA (hplcpep.com)</a></td></tr>
+          <tr><td>Water Content &amp; Mass Balance</td><td>Distinguish Karl Fischer (KF) titration from Loss on Drying (LOD); ensure <code>NPC + Water + Counterion + Residual Solvents &le; 100%</code>.</td><td><a href="https://peptidelyo.com/blog/water-content-karl-fischer-vs-loss-on-drying/">Water Content: Karl Fischer vs. Loss on Drying (peptidelyo.com)</a></td></tr>
+          <tr><td>Molecular Weight &amp; Identity</td><td>Match observed LC-MS <code>[M+H]+</code> / <code>[M+2H]2+</code> ions against theoretical monoisotopic/average mass and salt form.</td><td><a href="https://zhongtide.com/tools/">Online Peptide MW &amp; COA Verification Tools (zhongtide.com/tools/)</a></td></tr>
+        </tbody>
+      </table>
+    </section>
+    <section>
+      <h2>License &amp; Contact</h2>
+      <p>Released under the MIT License. For technical issues or data corrections, open an issue on <a href="https://github.com/foxdock-limited/peptide-coa-toolkit/issues">GitHub</a>. Maintained by William Xie, FoxDock Limited.</p>
+    </section>
+  </main>
+  <footer>
+    <p>peptide-coa-toolkit &middot; Open-source B2B peptide raw-material analytical utilities &middot; MIT License</p>
+  </footer>
+</body>
+</html>
